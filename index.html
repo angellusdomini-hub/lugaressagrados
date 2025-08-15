@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATIVIDADE DE ENSINO RELIGIOSO - LUGARES SAGRADOS</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; background-color: #006400; color: white; }
+  h1 { text-align: center; }
+  label { font-weight: bold; display: block; margin-top: 10px; }
+  textarea, select, input { width: 100%; margin-bottom: 15px; padding: 8px; }
+  button { padding: 10px 15px; margin-right: 10px; cursor: pointer; }
+  #resultado { background: #004d00; padding: 10px; border: 1px solid #ccc; white-space: pre-wrap; color: white; }
+</style>
+</head>
+<body>
+  <h1>ATIVIDADE DE ENSINO RELIGIOSO - LUGARES SAGRADOS</h1>
+
+  <label>Texto base para o storybook:</label>
+  <textarea id="textoBase" rows="4"></textarea>
+
+  <label>Estilo do storybook:</label>
+  <select id="estilo">
+    <option>Cartoon</option>
+    <option>Realista</option>
+    <option>Mangá/Anime</option>
+    <option>Aquarela</option>
+    <option>Arte digital 3D</option>
+    <option>Recorte e colagem</option>
+  </select>
+
+  <label>Nome do protagonista:</label>
+  <input type="text" id="nome">
+
+  <label>Altura:</label>
+  <select id="altura">
+    <option>Baixa</option>
+    <option>Média</option>
+    <option>Alta</option>
+  </select>
+
+  <label>Peso:</label>
+  <select id="tipoCorpo">
+    <option>Magro</option>
+    <option>Médio</option>
+    <option>Forte</option>
+    <option>Acima do peso</option>
+  </select>
+
+  <label>Tipo de cabelo:</label>
+  <input type="text" id="cabelo" placeholder="Cor e formato do cabelo">
+
+  <label>Cor dos olhos:</label>
+  <input type="text" id="olhos" placeholder="Cor dos olhos">
+
+  <label>Cor da pele:</label>
+  <select id="pele">
+    <option>Clara</option>
+    <option>Morena</option>
+    <option>Parda</option>
+    <option>Negra</option>
+  </select>
+
+  <label>Descrição das roupas:</label>
+  <input type="text" id="roupas">
+
+  <label>Acessórios:</label>
+  <input type="text" id="acessorios">
+
+  <label>Personalidade (até 3 adjetivos):</label>
+  <input type="text" id="personalidade">
+
+  <label>Cena inicial:</label>
+  <textarea id="cenaInicial" rows="2"></textarea>
+
+  <label>Ambiente de fundo:</label>
+  <textarea id="ambiente" rows="2"></textarea>
+
+  <label>Paleta de cores:</label>
+  <input type="text" id="paleta">
+
+  <label>Atmosfera:</label>
+  <input type="text" id="atmosfera">
+
+  <button onclick="gerarPrompt()">Gerar resumo</button>
+  <button onclick="copiarPrompt()">Copiar</button>
+  <button onclick="limparCampos()">Limpar</button>
+
+  <h2>Resumo gerado:</h2>
+  <div id="resultado"></div>
+
+<script>
+function gerarPrompt() {
+  const textoBase = document.getElementById('textoBase').value;
+  const estilo = document.getElementById('estilo').value;
+  const nome = document.getElementById('nome').value;
+  const altura = document.getElementById('altura').value;
+  const tipoCorpo = document.getElementById('tipoCorpo').value;
+  const cabelo = document.getElementById('cabelo').value;
+  const olhos = document.getElementById('olhos').value;
+  const pele = document.getElementById('pele').value;
+  const roupas = document.getElementById('roupas').value;
+  const acessorios = document.getElementById('acessorios').value;
+  const personalidade = document.getElementById('personalidade').value;
+  const cenaInicial = document.getElementById('cenaInicial').value;
+  const ambiente = document.getElementById('ambiente').value;
+  const paleta = document.getElementById('paleta').value;
+  const atmosfera = document.getElementById('atmosfera').value;
+
+  const prompt = `A partir do texto a seguir, crie um storybook no estilo ${estilo}, com um protagonista humano chamado ${nome}. Ele(a) tem altura ${altura}, peso ${tipoCorpo}, cabelo ${cabelo}, olhos ${olhos}, pele ${pele}, veste ${roupas} e possui ${acessorios}. Sua personalidade é ${personalidade}, e isso deve se refletir na expressão e postura. O personagem está ${cenaInicial}. Fundo em ${ambiente}. Arte com cores ${paleta} e atmosfera ${atmosfera}. Texto base: \"${textoBase}\"`;
+
+  document.getElementById('resultado').textContent = prompt;
+}
+
+function copiarPrompt() {
+  const resultado = document.getElementById('resultado').textContent;
+  navigator.clipboard.writeText(resultado);
+  alert('Resumo copiado!');
+}
+
+function limparCampos() {
+  document.querySelectorAll('input, textarea, select').forEach(el => el.value = '');
+  document.getElementById('resultado').textContent = '';
+}
+</script>
+</body>
+</html>
